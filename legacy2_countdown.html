@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#09090b">
+<title>Legacy 2 Countdown</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#09090b;color:#f7f7f8;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;min-height:100vh;display:grid;place-items:center;padding:16px}
+  .widget{width:min(100%,620px);border:1px solid #29292f;border-top:4px solid #d20a25;border-radius:22px;background:
+    linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px),
+    #101014;background-size:62px 62px;box-shadow:0 18px 50px #0008;padding:clamp(18px,4vw,30px);text-align:center}
+  .eyebrow{color:#e31331;font-size:clamp(11px,2.8vw,15px);font-weight:900;letter-spacing:.22em;direction:ltr;margin-bottom:8px}
+  h1{font-size:clamp(24px,6vw,38px);line-height:1.25;margin:0 0 18px;font-weight:900}
+  .date{color:#c8c8cf;font-size:clamp(13px,3.3vw,17px);line-height:1.8;margin:0 auto 22px}
+  .tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(7px,2vw,14px);direction:rtl}
+  .tile{background:#1a1a20;border:1px solid #29292f;border-radius:17px;padding:clamp(12px,3vw,20px) 5px}
+  .num{font-size:clamp(27px,8vw,48px);font-weight:900;line-height:1.15;font-variant-numeric:tabular-nums;direction:ltr}
+  .unit{color:#f08aa0;font-size:clamp(12px,3.1vw,16px);font-weight:800;margin-top:9px}
+  .footer{margin:22px 0 0;font-size:clamp(14px,3.6vw,20px);font-weight:850;line-height:1.6}
+  .small{margin-top:12px;color:#777780;font-size:11px}
+  @media(max-width:360px){.widget{padding:14px}.tiles{gap:5px}.tile{border-radius:12px}.num{font-size:25px}}
+</style>
+</head>
+<body>
+<main class="widget" aria-label="شمارش معکوس Wrestling Empire Legacy 2">
+  <div class="eyebrow">LEGACY 2 COUNTDOWN</div>
+  <h1>شمارش معکوس</h1>
+  <p class="date">کی میاد؟ <strong>۲۴ آذر ۱۴۰۵</strong> — ساعت <strong>۳ ظهر</strong><br>وقت تهران (15 December 2026)</p>
+  <section class="tiles" aria-live="off">
+    <div class="tile"><div class="num" id="days">۰۰</div><div class="unit">روز</div></div>
+    <div class="tile"><div class="num" id="hours">۰۰</div><div class="unit">ساعت</div></div>
+    <div class="tile"><div class="num" id="minutes">۰۰</div><div class="unit">دقیقه</div></div>
+    <div class="tile"><div class="num" id="seconds">۰۰</div><div class="unit">ثانیه</div></div>
+  </section>
+  <p class="footer" id="message">تا اومدن Wrestling Empire Legacy 2</p>
+  <div class="small">WR3D UNIVERSE • FAN COUNTDOWN</div>
+</main>
+<script>
+(() => {
+  // 15 Dec 2026, 15:00 Tehran (UTC+03:30) = 11:30 UTC
+  const target = Date.UTC(2026, 11, 15, 11, 30, 0);
+  const fa = n => String(n).padStart(2, "0").replace(/\d/g, d => "۰۱۲۳۴۵۶۷۸۹"[d]);
+  function tick(){
+    let ms = Math.max(0, target - Date.now());
+    const days = Math.floor(ms / 86400000); ms %= 86400000;
+    const hours = Math.floor(ms / 3600000); ms %= 3600000;
+    const minutes = Math.floor(ms / 60000); ms %= 60000;
+    const seconds = Math.floor(ms / 1000);
+    document.getElementById("days").textContent = fa(days);
+    document.getElementById("hours").textContent = fa(hours);
+    document.getElementById("minutes").textContent = fa(minutes);
+    document.getElementById("seconds").textContent = fa(seconds);
+    if(target <= Date.now()) document.getElementById("message").textContent = "وقت انتشار Wrestling Empire Legacy 2 رسیده!";
+  }
+  tick(); setInterval(tick, 1000);
+})();
+</script>
+</body>
+</html>
